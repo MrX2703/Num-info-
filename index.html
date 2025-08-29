@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Info Search</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      width: 100%;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    .container {
+      margin-top: 30px;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 500px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>📱 Mobile Info Search</header>
+  <div class="container">
+    <input type="text" id="query" placeholder="Enter mobile number">
+    <button onclick="searchMobile()">Search</button>
+    <div id="output" class="result"></div>
+  </div>
+
+  <script>
+    async function searchMobile() {
+      const query = document.getElementById('query').value.trim();
+      const output = document.getElementById('output');
+
+      if (!query) {
+        output.innerText = "⚠️ Please enter a number!";
+        return;
+      }
+
+      output.innerText = "⏳ Searching...";
+
+      try {
+        const url = `http://46.62.135.125:5000/api/mobile?apikey=NikhileshV2&query=${query}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.error) {
+          output.innerText = "❌ Error: " + data.error;
+        } else {
+          output.innerText = JSON.stringify(data, null, 2);
+        }
+      } catch (err) {
+        output.innerText = "🚨 API Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+                                </html>
